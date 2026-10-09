@@ -77,61 +77,75 @@
       
     </div>
 
-    <div id="demos">
-        <div>
-          <h2>Demo Songs</h2>
+    <div class="player-all">
+
+      
+
+      <div id="demos">
+
+        <div id="title-bar">
+          ADD
+        </div>
+        <h2>Demo Songs</h2>
+        <div class="demo-selectList">
+          
           <a class="song" data-modurl="/0scr/Modules/CORE - ConceptDraw Pro NetDiagrammer PlugIn 2.0 MacOSX kg.xm">Phallanx by CORE
-            <span class="size">42kb</span>
+            <div class="size">42kb</div>
           </a>
           <a class="song" data-modurl="/0scr/Modules/DARKSiDERS - Highschool Possession Game installer.mod">tecknohouse91 by DARKSiDERS
-            <span class="size">92kb</span>
+            <div class="size">92kb</div>
           </a>
           <a class="song" data-modurl="/0scr/Modules/CORE - Avid Software kg.mod">crockett's ship by CORE
-            <span class="size">66kb</span>
+            <div class="size">66kb</div>
           </a>
           <a class="song" data-modurl="/0scr/Modules/TSRh - ACDSee Video Converter 3 kg.xm">Porn_Industry by TSRh
-            <span class="size">59kb</span>
+            <div class="size">59kb</div>
           </a>
           <a class="song" data-modurl="/0scr/Modules/DYNAMITE - Winamp 5.0RC8 crk.xm">unreeeal superhero 3 by DYNAMITE
-            <span class="size">35kb</span>
+            <div class="size">35kb</div>
           </a>
           <a class="song" data-modurl="/0scr/Modules/lhs_dfs4.mod">DFS Installer #4
-            <span class="size">19kb</span>
+            <div class="size">19kb</div>
+          </a>
+          <a class="song" data-modurl="/0scr/Modules/2nd_pm.s3m">UnreaL ][ / PM
+            <div class="size">588kb</div>
           </a>
         </div>
       </div>
 
-    <div class="musicplayer" id="chiptuneplayer">
+      <div class="musicplayer" id="chiptuneplayer">
 
-      <div id="title-bar">
-        ADD
-      </div>
-
-      <div id="metadata" class="banner">
-        <span id="title">chiptune.js</span><br>
-        <span id="artist"></span><br>
-        <span id="filename"></span><br>
-      </div>
-
-      <div class="controles" aria-label="Audio controls">
-        <button class="transport-btn" id="play" type="button"><span>play</span></button>
-        <button class="transport-btn" id="pause" type="button"><span>pause</span></button>
-        <button class="transport-btn" id="stop" type="button"><span>stop</span></button>
-      </div>
-
-      
-      <div id="volume-container">
-        <img class="volume-arrow" src="/0scr/Media/volume-arrows-horizontal.svg">
-        <div class="volume-background">
-          <input id="volume" type="range" min="0" max="1" step="0.01">
+        <div id="title-bar">
+          ADD
         </div>
-      </div>
-      
-      <div  id="seekbar-container">
-        <div class="seekbar-background">
-          <input id="seekbar" type="range" min="0" max="100" step="0.01" value="0">
+
+        <div id="metadata" class="banner">
+          <span id="title">chiptune.js</span><br>
+          <span id="artist"></span><br>
+          <span id="filename"></span><br>
         </div>
-        <span id="time-display">0:00/0:00</span>
+
+        <div class="controles" aria-label="Audio controls">
+          <button class="transport-btn" id="play" type="button"><span>play</span></button>
+          <button class="transport-btn" id="pause" type="button"><span>pause</span></button>
+          <button class="transport-btn" id="stop" type="button"><span>stop</span></button>
+        </div>
+
+        
+        <div id="volume-container">
+          <img class="volume-arrow" src="/0scr/Media/volume-arrows-horizontal.svg">
+          <div class="volume-background">
+            <input id="volume" type="range" min="0" max="1" step="0.01">
+          </div>
+        </div>
+        
+        <div  id="seekbar-container">
+          <div class="seekbar-background">
+            <input id="seekbar" type="range" min="0" max="100" step="0.01" value="0">
+          </div>
+          <span id="time-display">0:00/0:00</span>
+        </div>
+
       </div>
 
     </div>

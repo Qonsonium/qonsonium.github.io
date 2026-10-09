@@ -73,15 +73,21 @@ body {
   content: "Unload presentation";
 }
 
+.player-all {
+  display: flex;
+  position: center;
+  align-items: center;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+}
 
-
-.musicplayer#chiptuneplayer {
-  height: 200px;
-  width: 500px;
+#demos {
+  height: 130x;
+  width: 400px;
   box-sizing: border-box;
   border-style: solid;
   border-width: 4px;
-  font-size: 11px;
   box-sizing: border-box;
   border: none;
   box-shadow: inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff;
@@ -91,10 +97,52 @@ body {
   padding: 3px 3px;
   color: black;
   background-color: silver;
-  margin: 0 auto;
   position: relative;
   font-family: 'PressStart2P-Regular';
-  font-size: 20px;
+  font-size: 11px;
+}
+.demo-selectList {
+  position: relative ;
+  background-color: #fff;
+  left: 20px;
+  width: 350px;
+  height: 100px;
+  overflow: scroll;
+}
+.demo-selectList a {
+  border-color: #0000ff;
+  box-shadow: inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff;
+  border-radius: 0;
+
+}
+
+.demo-selectList .song {
+  text-align: left;
+
+}
+.demo-selectList .size {
+  text-align: right;
+}
+
+
+.musicplayer#chiptuneplayer {
+  height: 200px;
+  width: 500px;
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: 4px;
+  box-sizing: border-box;
+  border: none;
+  box-shadow: inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff;
+  border-radius: 0;
+  min-width: 75px;
+  min-height: 23px;
+  padding: 3px 3px;
+  color: black;
+  background-color: silver;
+  position: relative;
+  font-family: 'PressStart2P-Regular';
+  font-size: 15px;
 }
 
 #title-bar {
@@ -310,3 +358,5 @@ The old style of the volume control was a simple rectangle with a gradient backg
   text-decoration: none;
   color: #4C4CBD;
 }
+
+
