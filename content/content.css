@@ -83,7 +83,7 @@ body {
 }
 
 #demos {
-  height: 130x;
+  height: auto;
   width: 400px;
   box-sizing: border-box;
   border-style: solid;
@@ -145,14 +145,6 @@ body {
   font-family: 'PressStart2P-Regular';
   font-size: 15px;
   flex-shrink: 0;
-}
-
-#title-bar {
-  background: linear-gradient(90deg,navy,#1084d0);
-  padding: 3px;
-  height: 13PX;
-  font-size: 10px;
-  color: white;
 }
 
 #volume-container {
@@ -361,4 +353,44 @@ The old style of the volume control was a simple rectangle with a gradient backg
   color: #4C4CBD;
 }
 
+#demos,
+#chiptuneplayer {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
 
+.title-bar {
+  background: linear-gradient(90deg,navy,#1084d0);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 3px;
+  height: 19px;
+  font-size: 10px;
+  color: white;
+
+  cursor:grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.title-bar:active {
+  cursor:grabbing;
+}
+
+#main-content .window-close {
+  box-sizing: border-box;
+  width: 18px;
+  height: 14px;
+  min-width: 18px;
+  min-height: 14px;
+  padding: 0;
+  color: #000;
+  font-size: 11px;
+  line-height: 10px;
+  border: 1px solid #fff;
+  box-shadow: inset -1px -1px #404040, inset 1px 1px #dfdfdf;
+  cursor: pointer;
+}
