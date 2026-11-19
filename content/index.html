@@ -2,7 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>CageCell.io</title>
+  <title>CageCell content</title>
+  <meta property="og:title" content="Website">
+  <meta property="og:site_name" content="Cagecell">
+  <meta property="og:title" content="Cagecell-content">
+  <meta property="og:description" content="A website that looks like a windows 95 desktop and a heavally edited fork of the Chiptune player running that is running on chiptune2.js">
+  <meta property="og:url" content="https://cagecellag.github.io/content/">
+  <meta property="og:image" content="/0scr/Media/donut.jpg">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Microsoft Donut">
+  
   <link rel="stylesheet" href="/0scr/Styling/style.css">
   <link rel="stylesheet" href="content.css">
   <link rel="stylesheet" href="/0scr/Styling/header.css">
@@ -84,28 +94,22 @@
     </div>
 
     <p>
-      &#60;button type="button" data-open-window="supported-formats"&#62
+      &#60;button type="button" data-open-window="demos chiptuneplayer"&#62
       Show Supported Formats
       &#60;/button&#62
 
-      &#60;a href="#supported-formats" data-open-window="supported-formats"&#62
+      &#60;a href="#supported-formats" data-open-window="demos chiptuneplayer"&#62
         Show Supported Formats
       &#60;/a&#62
     </p>
      
-    <!-- Dont delete or else windows dont work -->
-    <button id="load-ppt"></button>
-
+    <button id="load-ppt" type="button" data-open-window="demos chiptuneplayer"></button>
 
     <p>https://github.com/zeozeozeo/jslibxm</p>
 
     <a href="vmfunc_style_recreation">VMFunc Style Recreation</a>
 
-
-
     <div class="player-all">
-
-      
 
       <div id="demos">
 
@@ -186,9 +190,15 @@
           tcb, gmc, gtk, gt2, ult, unic, wow, xmf, gdm, mo3, oxm, umx, xpk, ppm, mmcmp</a>
       </div>
 
+      <div id="notepad">
+        <div class="title-bar">
+          <span>Supported Formats</span>
+          <button class="window-close" type="button" aria-label="Close Supported Formats window">×</button>
+        </div>
+        <a>Notepad</a>
+      </div>
+
     </div>
-
-
 
 
 </body>

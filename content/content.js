@@ -15,8 +15,22 @@ if (seek) {
   updateSeekBg();
 }
 (() => {
-  const windowIds = ["demos", "chiptuneplayer", "supported-formats"];
+  const windowIds = ["demos", "chiptuneplayer", "supported-formats", "notepad"];
   let highestZ = 100;
+
+  const showWindow = (win) => {
+    if (!win) return;
+    win.hidden = false;
+    win.style.zIndex = `${++highestZ}`;
+  };
+
+  const openAttachedWindows = (opener) => {
+    const ids = (opener.dataset.openWindow || "")
+      .split(/\s+/)
+      .filter(Boolean);
+
+    ids.forEach((id) => showWindow(document.getElementById(id)));
+  };
 
   windowIds.forEach((id) => {
     const win = document.getElementById(id);
@@ -27,14 +41,13 @@ if (seek) {
       return;
     }
 
-    document.querySelectorAll(`[data-open-window="${id}"]`).forEach((opener) => {
+    document.querySelectorAll(`[data-open-window~="${id}"]`).forEach((opener) => {
       opener.addEventListener("click", (e) => {
         if (opener instanceof HTMLAnchorElement) {
           e.preventDefault();
         }
 
-        win.hidden = false;
-        win.style.zIndex = `${++highestZ}`;
+        openAttachedWindows(opener);
       });
     });
 

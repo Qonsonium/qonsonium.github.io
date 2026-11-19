@@ -355,7 +355,7 @@ body {
 }
 
 .title-bar {
-  background: linear-gradient(90deg,navy,#1084d0);
+  background: linear-gradient(90deg,#000080);
   box-sizing: border-box;
   display: flex;
   align-items: center;
