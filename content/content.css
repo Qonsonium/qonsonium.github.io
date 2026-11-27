@@ -208,6 +208,9 @@ body {
   margin-top: 8px;
   width: 54px;
   background: transparent;  
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
 }
 
 #volume::-moz-range-thumb {
@@ -222,14 +225,18 @@ body {
 
 #volume::-webkit-slider-thumb {
   -webkit-appearance: none;
+  appearance: none;
   width: 11px;
   height: 24px;
+  margin-top: -2.5px;
   border-radius: 0;
   background: #c3c3c3;
-  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
+  box-shadow: inset -1px -1px #0a0a0a,
+              inset 1px 1px #dfdfdf,
+              inset -2px -2px grey,
+              inset 2px 2px #fff;
   border: none;
   cursor: pointer;
-  margin-left: -8px;
 }
 
  /*── Track ──*/
@@ -238,9 +245,13 @@ body {
 }
 
 #volume::-webkit-slider-runnable-track {
+  -webkit-appearance: none;
+  appearance: none;
   width: 4px;
-  background: #c0c0c0;
-  margin-left: 6px;
+  height: 20px;
+  margin-top: -2px;
+  background: transparent;
+  border: none;
 }
 
 .controles {
