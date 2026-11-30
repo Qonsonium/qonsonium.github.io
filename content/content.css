@@ -35,7 +35,7 @@ body {
   font-size: 11px;
   box-sizing: border-box;
   border: none;
-  background: silver;
+  background: #c0c0c0;
     background-position-x: 0%;
     background-position-y: 0%;
     background-repeat: repeat;
@@ -47,6 +47,30 @@ body {
   padding: 0 12px;
 }
 
+.musicplayer-metadata {
+  font-family: 'PressStart2P-Regular';
+  font-size: 11px;
+  color: #00ff00;
+  text-align: left;
+  margin: 7px 5px 0 5px;
+  height: 98px;
+  position: relative;
+  background-color: rgb(0, 0, 0);
+  box-shadow: inset -1px -1px #dfdfdf,inset 1px 1px #0a0a0a,inset -1px -1px #fff,inset 2px 2px gray ;
+}
+
+.musicplayer #song-data {
+  display: block;
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  right: 5px;
+  max-height: 40px;
+  overflow-y: auto;
+  white-space: normal;
+  text-align: left;
+  font-size: 10px;
+}
 
 #main-content button:active {
   border-top-color: #888;
@@ -96,14 +120,14 @@ body {
   min-height: 23px;
   padding: 3px 3px;
   color: black;
-  background-color: silver;
+  background-color: #c0c0c0;
   position: relative;
   font-family: 'PressStart2P-Regular';
   font-size: 11px;
   flex-shrink: 0;
 }
 .demo-selectList {
-  position: relative ;
+  position: relative;
   background-color: #fff;
   left: 20px;
   width: 350px;
@@ -145,7 +169,7 @@ body {
   min-height: 23px;
   padding: 3px 3px;
   color: black;
-  background-color: silver;
+  background-color: #c0c0c0;
   position: relative;
   font-family: 'PressStart2P-Regular';
   font-size: 15px;
@@ -257,12 +281,28 @@ body {
 .controles {
   position: absolute;
   display: flex;
-  gap: 4px;
-  bottom: 5px;
-  left: 15px;
+  gap: 8px;
+  top: 168px;
+  left: 8px;
 }
-#main-content .transport-btn.active {
-  box-shadow: inset -1px -1px 0 #fff, inset 1px 1px 0 #555;
+#main-content .transport-btn {
+  min-width: 25px;
+  min-height: 25px;
+  width: 25px;
+  height: 25px;
+  box-shadow: inset -1px -1px #c0c0c0,inset 1px 1px #c0c0c0,inset -2px -2px #c0c0c0,inset 2px 2px #c0c0c0;
+  /*box-shadow: inset -1px -1px #c0c0c0,inset 1px 1px #c0c0c0,inset -2px -2px #c0c0c0,inset 2px 2px #c0c0c0;*/
+}
+#main-content .transport-btn.active, #main-content .transport-btn:active {
+  box-shadow: inset -1px -1px #ffffff,inset 1px 1px #000000,inset -2px -2px #c0c0c0,inset 2px 2px #818181;
+}
+#main-content .transport-btn img { 
+  width: 20px; height: 20px;
+  display: block;
+  transform: translate(-10px, -1px); 
+  user-select: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 #main-content .transport-btn.active span {
@@ -270,21 +310,19 @@ body {
   left: 1px;
 }
 
-
-
 #seekbar-container {
   position: absolute;
   bottom: 40px; /*This is the space between the seekbar and the bottom of the chiptuneplayer container*/
   display: flex;
   align-items: center;
   margin-top: 40px;
-  left: 15px;
-  right: 15px;
+  left: 5px;
+  right: 5px;
   padding-left: 3px;
   padding-right: 3px;
 }
 .seekbar-background {
-  background-color: silver;
+  background-color: rgb(255, 255, 255);
   
   color: #1d1d1d;
   border-width: 4px;
@@ -301,8 +339,8 @@ body {
   border-radius: 0px;
   background: linear-gradient(
     to right,
-    #0000ff 0%,
-    #0000ff var(--progress),
+    #000080 0%,
+    #02028f var(--progress),
     #ffffff00 var(--progress),
     #3d0d0d00 100%
   );
@@ -419,3 +457,38 @@ body {
   font-size: 11px;
   flex-shrink: 0;
 }
+
+#notepad {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: 4px;
+  box-sizing: border-box;
+  border: none;
+  box-shadow: inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff;
+  border-radius: 0;
+  min-width: 75px;
+  min-height: 23px;
+  padding: 3px 3px;
+  color: black;
+  background-color: silver;
+  position: relative;
+  font-family: 'PressStart2P-Regular';
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+#text-input {
+  width: 100%;
+  height: 100%;
+}
+
+.notepad-input {
+  height: 100%;
+  box-sizing: border-box;
+  font-family: 'PressStart2P-Regular';
+  font-size: 11px;
+  border: none;
+  resize: none;
+  box-shadow: inset -1px -1px #dfdfdf,inset 1px 1px #0a0a0a,inset -1px -1px #fff,inset 2px 2px gray ;
+}
+

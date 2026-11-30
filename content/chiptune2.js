@@ -1,6 +1,7 @@
 // constants
 const OPENMPT_MODULE_RENDER_STEREOSEPARATION_PERCENT = 2
 const OPENMPT_MODULE_RENDER_INTERPOLATIONFILTER_LENGTH = 3
+const OPENMPT_MODULE_COMMAND_NOTE = 0
 const OPENMPT_SUPPORTED_EXTENSIONS = [
   'mptm', 'mod', 's3m', 'xm', 'it', '667', '669', 'amf', 'ams', 'c67', 'cba', 'dbm', 'digi', 'dmf',
   'dsm', 'dsym', 'dtm', 'etx', 'far', 'fc', 'fc13', 'fc14', 'fmt', 'fst', 'ftm', 'imf', 'ims', 'ice',
@@ -157,6 +158,47 @@ ChiptuneJsPlayer.prototype.getCurrentPattern = function() {
 
 ChiptuneJsPlayer.prototype.getCurrentOrder = function() {
   return libopenmpt._openmpt_module_get_current_order(this.currentPlayingNode.modulePtr);  
+}
+
+ChiptuneJsPlayer.prototype.getCurrentRowNotes = function() {
+  if (!this.currentPlayingNode || !this.currentPlayingNode.modulePtr) {
+    return [];
+  }
+
+  var modulePtr = this.currentPlayingNode.modulePtr;
+  var pattern = this.getCurrentPattern();
+  var row = this.getCurrentRow();
+  if (pattern < 0 || row < 0) {
+    return [];
+  }
+
+  var channelCount = libopenmpt._openmpt_module_get_num_channels(modulePtr);
+  var utf8ToString = getLibopenmptUtf8ToString();
+  var notes = [];
+  for (var channel = 0; channel < channelCount; channel++) {
+    var note = libopenmpt._openmpt_module_get_pattern_row_channel_command(
+      modulePtr, pattern, row, channel, OPENMPT_MODULE_COMMAND_NOTE
+    );
+    if (note === 0) {
+      notes.push('---');
+      continue;
+    }
+
+    var notePtr = libopenmpt._openmpt_module_format_pattern_row_channel_command(
+      modulePtr, pattern, row, channel, OPENMPT_MODULE_COMMAND_NOTE
+    );
+    if (!notePtr) {
+      throw new Error('Unable to format note at pattern ' + pattern + ', row ' + row + ', channel ' + channel);
+    }
+
+    try {
+      notes.push(utf8ToString(notePtr));
+    } finally {
+      libopenmpt._openmpt_free_string(notePtr);
+    }
+  }
+
+  return notes;
 }
 
 ChiptuneJsPlayer.prototype.getCurrentTime = function () {

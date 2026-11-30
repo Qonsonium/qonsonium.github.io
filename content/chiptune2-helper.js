@@ -12,6 +12,8 @@ window['libopenmpt'] = window['libopenmpt'] || {};
       var player;
       var currentBuffer;
       var volume = 1;
+      var lastPositionKey = null;
+      var lastRowNotes = [];
 
       function init() {
         if (player == undefined) {
@@ -66,10 +68,32 @@ window['libopenmpt'] = window['libopenmpt'] || {};
           return min + ':' + (sec < 10 ? '0' : '') + sec;
         }
 
+        function updateTrackerPosition() {
+          var songData = document.getElementById('song-data');
+          if (!songData) return;
+
+          if (player.currentPlayingNode && player.currentPlayingNode.modulePtr) {
+            var order = player.getCurrentOrder();
+            var pattern = player.getCurrentPattern();
+            var row = player.getCurrentRow();
+            var positionKey = order + ':' + pattern + ':' + row;
+            if (positionKey !== lastPositionKey) {
+              lastPositionKey = positionKey;
+              lastRowNotes = player.getCurrentRowNotes();
+            }
+
+            songData.textContent = lastRowNotes.join(' ') || '---';
+          } else {
+            lastPositionKey = null;
+            lastRowNotes = [];
+            songData.textContent = '--- --- --- ---';
+          }
+        }
+
         const slider = document.querySelector("#seekbar");
 
         function updateSeekbar() {
-          if (player.currentPlayingNode) {
+          if (player.currentPlayingNode && player.currentPlayingNode.modulePtr) {
             var current = player.getCurrentTime();
             var total = player.duration();
             seekbar.value = current;
@@ -79,6 +103,7 @@ window['libopenmpt'] = window['libopenmpt'] || {};
             const percent = (current / total) * 100;
             seekbar.style.setProperty("--progress", percent + "%");
           }
+          updateTrackerPosition();
         }
 
         slider.addEventListener("input", () => {
@@ -145,13 +170,16 @@ window['libopenmpt'] = window['libopenmpt'] || {};
           player.stop();
         }
         currentBuffer = undefined;
-        document.getElementById('title').textContent = 'chiptune.js';
+        document.getElementById('title').textContent = '';
         document.getElementById('artist').textContent = '';
         document.getElementById('filename').textContent = '';
         document.getElementById('seekbar').max = 100;
         document.getElementById('seekbar').value = 0;
         document.getElementById('seekbar').style.setProperty('--progress', '0%');
         document.getElementById('time-display').textContent = '0:00/0:00';
+        document.getElementById('song-data').textContent = '---';
+        lastPositionKey = null;
+        lastRowNotes = [];
         document.querySelectorAll('#pitch,#tempo').forEach(e => e.value = '');
         var volumeControl = document.querySelector('#volume');
         if (volumeControl) {
